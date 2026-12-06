@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV — Mohammad Iqram Hossain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal academic CV, quiet and exact
+   IDEA: the printed CV itself — an A4 sheet on a desk, identical on screen and in the PDF
+   PICTURE: the sheet; photo and name in the header, indigo rules between sections
+   COLOUR and TYPE: white sheet, indigo ink, laser-red only for section marks; STIX Two + IBM Plex Sans (same as the website)
+   LAYOUT: toolbar on top, A4 sheet below; date column left, content right */
+:root{color-scheme:light;--ink:#16204a;--soft:#4b5578;--line:#dfe4f1;--laser:#e2342a;--desk:#e9edf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2{font-family:"STIX Two Text",Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+a{color:inherit;text-underline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px max(4vw,14px);background:rgba(233,237,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid #d3d9ea}
+.bar .g{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer}
+.b.p{background:var(--laser);border-color:var(--laser);color:#fff}
+.b:focus-visible{outline:3px solid var(--laser);outline-offset:3px}
+.msg{font-size:14px;color:var(--soft);width:100%;margin:0}
+.msg:empty{display:none}
+</style>
+<div class="bar">
+  <a class="b" href="index.html">← Website</a>
+  <div class="g">
+    <button class="b p" id="dl" type="button">Download PDF</button>
+    <button class="b" id="pr" type="button">Print</button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+</div>
+
+<style>
+.sheet{width:min(210mm,100% - 24px);margin:24px auto 48px;background:#fff;padding:14mm 15mm;box-shadow:0 20px 50px -25px rgba(22,32,74,.45)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.head img{width:78px;height:104px;object-fit:cover;border-radius:6px}
+.head h1{font-size:30px;letter-spacing:.01em}
+.head .role{margin:4px 0 6px;font-weight:600;color:var(--laser);font-size:14.5px}
+.contact{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13.5px;color:var(--soft)}
+.contact span,.contact a{white-space:nowrap}
+section{padding-top:9px;break-inside:auto}
+h2{break-after:avoid;font-size:17px;padding-bottom:3px;margin-bottom:5px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:baseline}
+h2 i{font-style:normal;color:var(--laser);font-size:14px}
+.row{display:grid;grid-template-columns:36mm minmax(0,1fr);gap:3px 10px;padding:3px 0;break-inside:avoid}
+.row time{color:var(--soft);font-size:12.8px;white-space:nowrap}
+.row b{font-weight:600}
+.row p,.row ul{margin:1px 0 0;color:#2d3760;font-size:13.4px}
+.row ul{padding-left:17px}.row li{margin:1px 0}
+.lead{margin:0;font-size:13.6px;color:#2d3760}
+.pill{font-size:12.5px;font-weight:600;color:var(--laser);white-space:nowrap}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13.5px;color:#2d3760}
+.refs b{display:block;color:var(--ink)}
+.small{font-size:13.5px;color:var(--soft)}
+@media(max-width:640px){.sheet{padding:18px 16px;margin:12px auto 32px}.row{grid-template-columns:1fr;gap:0}.refs{grid-template-columns:1fr}.head{grid-template-columns:1fr}.head h1{font-size:26px}}
+@page{size:A4;margin:10mm 12mm}
+@media print{body{background:#fff;font-size:14px}.bar{display:none}.sheet{width:auto;margin:0;padding:0;box-shadow:none}a{text-decoration:none}}
+</style>
+<main class="sheet" id="cv">
+  <header class="head">
+    <img src="photo.jpg" alt="Mohammad Iqram Hossain">
+    <div>
+      <h1>Mohammad Iqram Hossain</h1>
+      <p class="role">Seeking a PhD position in Mathematics (Applied &amp; Computational), Fall 2027</p>
+      <div class="contact">
+        <a href="mailto:iqramhstu32@gmail.com">iqramhstu32@gmail.com</a>
+        <span>+880 1521 400136</span>
+        <a href="https://www.linkedin.com/in/mohammad-iqram-hossain-8591313b2">linkedin.com/in/mohammad-iqram-hossain</a>
+        <a href="https://github.com/iqramhstu32">github.com/iqramhstu32</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p class="lead">MS graduate in Mathematics working on nonlinear PDEs, soliton dynamics and stochastic wave models. My MSc thesis derived exact solitons of a fractional resonant NLSE; recent work covers bifurcation and numerical validation of the fractional Schrödinger–Hirota equation and a stochastic NLSE model of a fibre-optic glucose sensor.</p>
+    <p class="lead" style="margin-top:6px"><b>Research interests:</b> nonlinear PDEs · nonlinear wave propagation and soliton dynamics · fractional differential equations · bifurcation and stability analysis · stochastic PDEs · nonlinear fibre optics and optical sensing · numerical methods and scientific computing · ocean wave dynamics and wave-energy conversion · seismic wave modelling.</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="row"><time>Nov 2023 – Feb 2025</time><div><b>Master of Science (MS) in Mathematics</b>, Hajee Mohammad Danesh Science &amp; Technology University (HSTU), Bangladesh<p>CGPA 3.794 / 4.00 (US 3.83) · Thesis: <i>A Class of Solitons Arise in a Fractional Nonlinear Schrödinger Model Connecting to Computational Physics.</i></p></div></div>
+    <div class="row"><time>Jan 2018 – Oct 2023</time><div><b>B.Sc. (Hons.) in Mathematics</b>, HSTU, Bangladesh<p>CGPA 3.447 / 4.00 (US 3.50) · Project: <i>Study of Distinct Wave Natures Arise in a Nonlinear Partial Differential Equation.</i></p></div></div>
+    <p class="small" style="margin:2px 0 0">Credentials evaluated by IEE (NACES member).</p>
+  </section>
+
+  <section>
+    <h2>Research experience</h2>
+    <div class="row"><time>Jan 2024 – Jun 2025</time><div><b>Research Assistant</b> — Prof. Dr. Md. Tarikul Islam, Department of Mathematics, HSTU
+      <ul>
+        <li><b>Fractional soliton modelling (MSc thesis):</b> derived exact soliton solutions of the conformable time-fractional resonant NLSE with Kerr-law nonlinearity by the improved auxiliary equation and rational (1/ϕ′)-expansion methods; showed that the fractional order shifts the pulse in time without changing its shape.</li>
+        <li><b>Computational bifurcation analysis:</b> MATLAB and Python simulations for stability analysis of fractional Schrödinger models; phase portraits and multistability diagrams to validate theory.</li>
+        <li><b>Physics-informed machine learning:</b> developing a PyTorch framework for inverse problems in nonlinear soliton dynamics and fractional stochastic waves.</li>
+        <li><b>Granular metamaterials and wave dynamics:</b> soliton propagation and chaotic behaviour in coupled models, from Hertzian contact to Pochhammer–Chree dynamics.</li>
+      </ul></div></div>
+    <div class="row"><time>2023</time><div><b>BSc research project</b> (group) — Prof. Dr. Md. Tarikul Islam, HSTU
+      <p>Seven sets of travelling-wave solutions of the coupled ion-sound and Langmuir wave system via the improved auxiliary equation method, He's frequency formulation and energy balance theory.</p></div></div>
+  </section>
+
+  <section>
+    <h2>Manuscripts &amp; presentations</h2>
+    <div class="row"><span class="pill">Under review</span><div>T. Rahman, S. Ryehan, <b>M. I. Hossain</b>, M. I. Z. Soma, M. T. Islam. <i>Stochastic soliton dynamics in a serum-filled liquid-core photonic crystal fiber for refractometric glucose sensing: bifurcation analysis, exact solutions and numerical design.</i> Submitted to <b>Physics Open</b> (Elsevier), Nov 2026.</div></div>
+    <div class="row"><span class="pill">Oral talk</span><div><b>M. I. Hossain</b>, G. S. Akash, T. Rahman, M. T. Islam. <i>Soliton solutions, bifurcation analysis and numerical validation of the fractional Schrödinger–Hirota equation in nonlinear optics.</i> International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet, 10–12 Dec 2026. Accepted oral, presenting author.</div></div>
+    <div class="row"><span class="pill">In preparation</span><div><b>M. I. Hossain</b>, M. T. Islam. <i>Optical solitons and periodic waves in the conformable time-fractional resonant nonlinear Schrödinger equation.</i></div></div>
+  </section>
+
+  <section>
+    <h2>Teaching experience</h2>
+    <div class="row"><time>Jul 2025 – present</time><div><b>Guest Lecturer (Mathematics)</b>, Forestry Science and Technology Institute, Chattogram<p>Lesson plans, quizzes, assignments and class exams; teaching with presentations and Google Classroom.</p></div></div>
+    <div class="row"><time>Feb 2022 – Jun 2025</time><div><b>Mathematics Instructor</b>, UCC, Dinajpur<p>Lectures, class discussions, exam and attendance records.</p></div></div>
+  </section>
+
+  <section>
+    <h2>Honours, awards &amp; training</h2>
+    <div class="row"><time>2025</time><div><b>Dean's Award</b>, Faculty of Science, HSTU — postgraduate CGPA ≥ 3.75</div></div>
+    <div class="row"><time>2022</time><div><b>Second position (Rangpur region)</b>, 13th National Undergraduate Mathematics Olympiad</div></div>
+    <div class="row"><time>2023 – present</time><div><b>Research &amp; academic writing training</b>, Wiley Researcher Academy &amp; Amar iSchool</div></div>
+    <div class="row"><time>Jan – Jun 2022</time><div><b>National Skill Standard (Basic)</b>, Computer Programming, Bangladesh Technical Education Board</div></div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="row"><time>Software</time><div>Maple · MATLAB · Mathematica · Python (PyTorch) · C++ · Fortran · LaTeX · Microsoft Office</div></div>
+    <div class="row"><time>Languages</time><div>Bangla (native) · English (proficient) · Hindi (basic) · Urdu (basic)</div></div>
+  </section>
+
+  <section>
+    <h2>Leadership &amp; service</h2>
+    <div class="row"><time>2023 – 2024</time><div><b>Research Associate</b>, Research Wings, HSTU Research Society</div></div>
+    <div class="row"><time>2023 – 2025</time><div><b>Associate Member</b>, HSTU Model United Nations Association</div></div>
+    <div class="row"><time>2024</time><div><b>President</b>, Debating Society of HSTU</div></div>
+    <div class="row"><time>2024 – present</time><div><b>Volunteer</b>, Bangladesh Red Crescent Society</div></div>
+    <div class="row"><time>2022 – 2024</time><div><b>Organizer</b>, Bangladesh Math Olympiad Committee</div></div>
+    <div class="row"><time>2018 – 2020</time><div><b>Vice President (Rangpur)</b>, Arise Help for Child Foundation</div></div>
+  </section>
+
+  <section style="break-inside:avoid">
+    <h2>Academic references</h2>
+    <div class="refs">
+      <div><b>Prof. Dr. Md. Tarikul Islam</b>Professor and Chairman, Dept. of Mathematics, HSTU, Dinajpur<br><a href="mailto:tarikul@hstu.ac.bd">tarikul@hstu.ac.bd</a></div>
+      <div><b>Prof. Dr. Md. Mamunur Rashid</b>Professor, Dept. of Mathematics, HSTU, Dinajpur<br><a href="mailto:mamunmath@hstu.ac.bd">mamunmath@hstu.ac.bd</a></div>
+      <div><b>Md. Sagib</b>Lecturer, Dept. of Mathematics, University of Barishal (formerly Asst. Prof., HSTU)<br><a href="mailto:msagib@bu.ac.bd">msagib@bu.ac.bd</a></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script>
+{
+const msg=document.getElementById("msg"),dl=document.getElementById("dl");
+const say=t=>{msg.textContent=t};
+const NAME="Mohammad_Iqram_Hossain_CV.pdf";
+// 1) the ready-made PDF next to this page (sharp, selectable text)
+// 2) otherwise build one in the browser from the page itself
+async function download(){
+  say("Preparing PDF…");
+  try{
+    const r=await fetch("cv.pdf",{method:"HEAD"});
+    if(r.ok){const a=document.createElement("a");a.href="cv.pdf";a.download=NAME;document.body.appendChild(a);a.click();a.remove();say("");return}
+  }catch(e){}
+  if(window.html2pdf){
+    try{
+      await html2pdf().set({margin:[10,10,10,10],filename:NAME,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4"},pagebreak:{mode:["css","legacy"],avoid:".row"}}).from(document.getElementById("cv")).save();
+      say("");return;
+    }catch(e){}
+  }
+  say("Your browser blocked the download here. Use Print → Save as PDF instead.");
+}
+dl.addEventListener("click",download);
+document.getElementById("pr").addEventListener("click",()=>{try{window.print()}catch(e){say("Printing is blocked in this preview. Open the live website to print.")}});
+}
+</script>
+</body>
+</html>

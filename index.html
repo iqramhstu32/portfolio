@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Iqram Hossain</title>
+<meta name="description" content="Mohammad Iqram Hossain — applied mathematician working on nonlinear PDEs, soliton dynamics, fractional and stochastic wave models. Seeking a PhD in Applied & Computational Mathematics, Fall 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, confident — a young researcher's research page, not a brochure
+   IDEA: a page of a nonlinear-optics paper — the soliton is the figure, the rest is the paper around it
+   PICTURE: a live sech² pulse travelling along a fibre, its timing set by the fractional order α (the thesis result)
+   COLOUR and TYPE: white paper, deep fibre-indigo ink, laser-red accent for the pulse, ice-blue fields; STIX Two (journal math face) + IBM Plex Sans
+   LAYOUT: full-width bands; hero split into statement + figure; numbered paper-style sections, single reading column with side metadata */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#16204a,#e6eaf7);--soft:light-dark(#4b5578,#a7b0cf);--line:light-dark(#dfe4f1,#232c4a);--field:light-dark(#eaf1fb,#121a33);--laser:light-dark(#e2342a,#ff6a5c);--deep:light-dark(#16204a,#0f1730);--onDeep:#eef1fb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:21px;line-height:1.25}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--laser);border-color:var(--laser);color:#fff}
+:focus-visible{outline:3px solid var(--laser);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.mark{font-family:"STIX Two Text",serif;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
+.mark i{color:var(--laser);font-style:normal}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{padding:10px 12px;text-decoration:none;color:var(--soft);font-size:15px;border-radius:8px;white-space:nowrap}
+.links a:hover{color:var(--ink);background:var(--field)}
+@media(max-width:860px){.links{margin-left:0}.nav .wrap{flex-wrap:wrap;gap:0}.mark{width:100%;padding:4px 0}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a class="mark" href="#top">M. Iqram Hossain<i>.</i></a>
+  <div class="links scroll"><a href="#research">Research</a><a href="#papers">Papers &amp; talks</a><a href="#directions">PhD directions</a><a href="#education">Education</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}.who img{width:84px;height:112px;object-fit:cover;border-radius:14px;box-shadow:0 12px 24px -14px rgba(22,32,74,.6)}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--field)}
+.status b{width:10px;height:10px;border-radius:50%;background:var(--laser);box-shadow:0 0 0 0 var(--laser);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--laser) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.hero h1{font-size:clamp(40px,5.6vw,64px);letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:20px 0 28px}
+.lede strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.plate{background:var(--deep);color:var(--onDeep);border-radius:20px;padding:18px 18px 16px;box-shadow:0 30px 60px -30px rgba(22,32,74,.55)}
+.plate .fig{min-height:300px}
+.cap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px;color:#b9c2e6}
+.cap label{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--onDeep)}
+.cap input{width:150px;accent-color:#ff6a5c;height:32px}
+.cap output{font-family:"STIX Two Text",serif;font-size:17px;min-width:3.2em}
+.note{font-size:13px;color:#98a2cc;margin:8px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <div class="who"><img src="photo.jpg" alt="Portrait of Mohammad Iqram Hossain" width="84" height="112"><span class="status"><b></b>Applying for PhD programs · Fall 2027</span></div>
+    <h1>Mohammad Iqram Hossain</h1>
+    <p class="lede">Applied mathematician working on <strong>nonlinear PDEs and soliton dynamics</strong>: exact solutions, bifurcation and stability, and numerical validation of <strong>fractional and stochastic</strong> wave models, with applications in nonlinear fibre optics and optical sensing.</p>
+    <div class="cta">
+      <a class="btn p" href="mailto:iqramhstu32@gmail.com">Email me</a>
+      <a class="btn" href="cv.html">Academic CV</a>
+      <a class="btn" href="#research">See my research</a>
+    </div>
+  </div>
+  <figure class="plate" style="margin:0" aria-label="Animated soliton pulse whose arrival time depends on the fractional order alpha">
+    <div class="fig"><canvas id="sol"></canvas></div>
+    <div class="cap">
+      <span>|ψ(x,t)|² — a bright soliton in a fibre</span>
+      <label for="alpha">fractional order α <input id="alpha" type="range" min="0.5" max="1" step="0.01" value="1"><output id="aout">1.00</output></label>
+    </div>
+    <p class="note">Illustration of my MSc result: in the conformable time-fractional model, changing α shifts when the pulse arrives but keeps its shape.</p>
+  </figure>
+</div></header>
+
+<style>
+.facts{background:var(--field)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fact strong{display:block;font-family:"STIX Two Text",serif;font-size:clamp(28px,3vw,36px);line-height:1.1}
+.fact span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band facts" aria-label="At a glance" style="padding-block:clamp(28px,3vw,44px)"><div class="wrap">
+  <div class="fact"><strong>3.83 / 4.00</strong><span>MS Mathematics GPA (US scale, IEE-evaluated), Dean's Award 2025</span></div>
+  <div class="fact"><strong>Oral talk</strong><span>ICPS 2026, SUST, Sylhet, 10–12 Dec 2026 (presenting author)</span></div>
+  <div class="fact"><strong>3 manuscripts</strong><span>1 under review (Elsevier), 1 in preparation, 1 conference paper</span></div>
+  <div class="fact"><strong>3+ years</strong><span>teaching university-level mathematics</span></div>
+</div></section>
+
+<style>
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 56px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}
+.sec-h p{color:var(--soft);margin:0;max-width:40em}
+.num{font-family:"STIX Two Text",serif;color:var(--laser);font-size:18px;display:block;margin-bottom:8px}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:12px}
+.card .eq{font-family:"STIX Two Text",serif;font-size:17px;background:var(--field);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap}
+.card p{margin:0;color:var(--soft)}
+.meta{font-size:14px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--laser) 14%,transparent);color:var(--laser)}
+@media(max-width:760px){.sec-h,.proj{grid-template-columns:1fr}}
+</style>
+<section class="band" id="research"><div class="wrap">
+  <div class="sec-h">
+    <div><span class="num">§1</span><h2>Research</h2></div>
+    <p>I study how localized waves form, travel and lose stability in nonlinear media. My work combines analytical methods for exact solutions with dynamical-systems analysis and numerical simulation, so every closed-form result is checked against computation. Supervisor: Prof. Dr. Md. Tarikul Islam, HSTU.</p>
+  </div>
+  <div class="proj">
+    <article class="card">
+      <span class="badge">MSc thesis</span>
+      <h3>Fractional soliton modelling</h3>
+      <div class="eq">i D<sub>t</sub><sup>α</sup>ψ + aψ<sub>xx</sub> + b|ψ|²ψ + c(|ψ|<sub>xx</sub>/|ψ|)ψ = 0</div>
+      <p>Derived exact soliton solutions of the conformable time-fractional resonant nonlinear Schrödinger equation with Kerr-law nonlinearity, using the improved auxiliary equation and rational (1/ϕ′)-expansion methods. Showed that the fractional order shifts the pulse in time without changing its shape.</p>
+      <div class="meta">Research Assistant, Jan 2024 – Jun 2025</div>
+      <div class="tags"><span>Fractional PDEs</span><span>Optical solitons</span><span>Exact solutions</span></div>
+    </article>
+    <article class="card">
+      <span class="badge">Computation</span>
+      <h3>Bifurcation and stability analysis</h3>
+      <p>Wrote MATLAB and Python simulations for the stability analysis of fractional Schrödinger models, producing phase portraits and multistability diagrams that confirm the analytical predictions. This line of work became the ICPS 2026 paper on the fractional Schrödinger–Hirota equation.</p>
+      <div class="meta">Planar dynamical systems · phase-plane methods · numerical validation</div>
+      <div class="tags"><span>Bifurcation</span><span>Multistability</span><span>MATLAB · Python</span></div>
+    </article>
+    <article class="card">
+      <span class="badge">Ongoing</span>
+      <h3>Physics-informed machine learning</h3>
+      <p>Building a PyTorch framework of physics-informed networks for inverse problems in nonlinear soliton dynamics and fractional stochastic waves: recovering model parameters from observed wave profiles.</p>
+      <div class="meta">In development</div>
+      <div class="tags"><span>PINNs</span><span>Inverse problems</span><span>PyTorch</span></div>
+    </article>
+    <article class="card">
+      <span class="badge">Applied</span>
+      <h3>Stochastic solitons for optical glucose sensing</h3>
+      <p>A stochastic NLSE model of pulses in a serum-filled liquid-core photonic crystal fibre used as a refractometric glucose sensor: bifurcation analysis, exact solutions and numerical design. Earlier work also covers soliton propagation and chaos in granular metamaterials, from Hertzian contact to Pochhammer–Chree dynamics.</p>
+      <div class="meta">Collaborative manuscript, under review</div>
+      <div class="tags"><span>Stochastic PDEs</span><span>Photonic crystal fibre</span><span>Metamaterials</span></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.pubs{background:var(--field)}
+.pub{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:22px 0;border-top:1px solid var(--line)}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.pub .st{font-weight:600;font-size:14px;color:var(--laser)}
+.pub .st small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.pub h3{font-size:19px;margin-bottom:6px}
+.pub p{margin:0;color:var(--soft);font-size:15.5px}
+.pub p u{text-decoration:none;color:var(--ink);font-weight:600}
+@media(max-width:640px){.pub{grid-template-columns:1fr}}
+</style>
+<section class="band pubs" id="papers"><div class="wrap">
+  <div class="sec-h"><div><span class="num">§2</span><h2>Papers &amp; talks</h2></div><p>Manuscripts and presentations. Preprints available on request.</p></div>
+  <div id="publist"></div>
+</div></section>
+
+<style>
+.dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.dir{padding:22px 0;border-top:2px solid var(--ink)}
+.dir h3{margin-bottom:8px}
+.dir p{margin:0;color:var(--soft)}
+@media(max-width:760px){.dirs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="directions"><div class="wrap">
+  <div class="sec-h"><div><span class="num">§3</span><h2>What I want to work on in a PhD</h2></div><p>I am looking for a group in applied or computational mathematics where analysis and computation meet physical wave problems. These are the directions I would most like to grow into.</p></div>
+  <div class="dirs">
+    <div class="dir"><h3>Nonlinear waves and solitons</h3><p>Existence, interaction and stability of localized waves in NLS-type and integrable models, and how they behave beyond the exactly solvable cases.</p></div>
+    <div class="dir"><h3>Fractional and stochastic PDEs</h3><p>How memory effects and noise change wave propagation; well-posedness questions and reliable numerical schemes for these models.</p></div>
+    <div class="dir"><h3>Scientific computing and scientific ML</h3><p>Spectral and finite-difference solvers, together with physics-informed learning for parameter identification and inverse problems.</p></div>
+    <div class="dir"><h3>Physical applications</h3><p>Nonlinear fibre optics and optical sensing, ocean waves and wave-energy conversion, and seismic wave modelling.</p></div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{font-size:14px;color:var(--soft);white-space:nowrap}
+.tl b{display:block;font-weight:600}
+.tl span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media(max-width:420px){.tl li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="education" style="padding-top:0"><div class="wrap two">
+  <div>
+    <span class="num">§4</span><h2 style="margin-bottom:20px">Education</h2>
+    <ul class="tl">
+      <li><time>2023 – 2025</time><div><b>MS in Mathematics</b><span>Hajee Mohammad Danesh Science &amp; Technology University (HSTU), Bangladesh. CGPA 3.794/4.00 (US 3.83). Thesis: <em>A Class of Solitons Arise in a Fractional Nonlinear Schrödinger Model Connecting to Computational Physics.</em></span></div></li>
+      <li><time>2018 – 2023</time><div><b>BSc (Hons.) in Mathematics</b><span>HSTU. CGPA 3.447/4.00 (US 3.50). Project: seven families of travelling-wave solutions for the coupled ion-sound and Langmuir wave system (auxiliary equation method, He's frequency formulation, energy balance).</span></div></li>
+      <li><time>Evaluation</time><div><b>IEE course-by-course evaluation</b><span>Credentials evaluated by IEE, a NACES member.</span></div></li>
+    </ul>
+  </div>
+  <div id="teaching">
+    <span class="num">§5</span><h2 style="margin-bottom:20px">Teaching</h2>
+    <ul class="tl">
+      <li><time>2025 – now</time><div><b>Guest Lecturer, Mathematics</b><span>Forestry Science and Technology Institute, Chattogram. Lesson plans, quizzes, assignments and exams; teaching with slides and Google Classroom.</span></div></li>
+      <li><time>2022 – 2025</time><div><b>Mathematics Instructor</b><span>UCC, Dinajpur. Lectures, class discussions, exam and attendance records.</span></div></li>
+      <li><time>2022 – 2024</time><div><b>Organizer, Bangladesh Math Olympiad Committee</b><span>Helping run regional olympiad rounds for students.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.deep{background:var(--deep);color:var(--onDeep)}
+.deep .num{color:#ff8a7e}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.deep ul{list-style:none;margin:16px 0 0;padding:0}
+.deep li{padding:10px 0;border-top:1px solid rgba(255,255,255,.14);font-size:15.5px;color:#c9d0ee}
+.deep li b{color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px}
+.deep h3{font-size:24px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="band deep" aria-label="Honours, skills and service"><div class="wrap grid3">
+  <div><span class="num">§6</span><h3>Honours</h3><ul>
+    <li><b>Dean's Award</b>, Faculty of Science, HSTU — postgraduate CGPA ≥ 3.75 (2025)</li>
+    <li><b>2nd place, Rangpur region</b> — 13th National Undergraduate Mathematics Olympiad (2022)</li>
+    <li><b>Research &amp; academic writing training</b> — Wiley Researcher Academy &amp; Amar iSchool (2023 – present)</li>
+    <li><b>National Skill Standard (Basic)</b>, Computer Programming — Bangladesh Technical Education Board (2022)</li>
+  </ul></div>
+  <div><span class="num">§7</span><h3>Tools</h3>
+    <div class="chips"><span>Maple</span><span>MATLAB</span><span>Mathematica</span><span>Python</span><span>PyTorch</span><span>C++</span><span>Fortran</span><span>LaTeX</span></div>
+    <ul style="margin-top:20px"><li><b>Languages:</b> Bangla (native), English (proficient), Hindi and Urdu (basic)</li></ul>
+  </div>
+  <div><span class="num">§8</span><h3>Leadership &amp; service</h3><ul>
+    <li><b>Research Associate</b>, Research Wings, HSTU Research Society (2023 – 24)</li>
+    <li><b>President</b>, Debating Society of HSTU (2024)</li>
+    <li><b>Associate Member</b>, HSTU Model United Nations Association (2023 – 25)</li>
+    <li><b>Volunteer</b>, Bangladesh Red Crescent Society (2024 – present)</li>
+    <li><b>Vice President (Rangpur)</b>, Arise Help for Child Foundation (2018 – 20)</li>
+  </ul></div>
+</div></section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.contact h2{font-size:clamp(32px,4vw,48px)}
+.contact p{color:var(--soft);max-width:36em}
+.addr{font-family:"STIX Two Text",serif;font-size:clamp(20px,2.2vw,26px);color:var(--ink);margin:18px 0 6px;overflow-wrap:anywhere}
+.copy{margin-left:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.reflist{list-style:none;padding:0;margin:0}
+.reflist li{padding:14px 0;border-top:1px solid var(--line)}
+.reflist b{display:block}
+.reflist span{color:var(--soft);font-size:15px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact" style="background:var(--field)"><div class="wrap">
+  <div>
+    <span class="num">§9</span>
+    <h2>Looking for a PhD advisor for Fall 2027</h2>
+    <p>If your group works on nonlinear waves, fractional or stochastic PDEs, or scientific computing for physical models, I would be glad to talk about joining it. My full CV, transcripts and writing samples are available on request.</p>
+    <div class="addr">iqramhstu32@gmail.com <button class="copy" id="cp" type="button">Copy</button></div>
+    <div class="social">
+      <a class="btn" href="https://www.linkedin.com/in/mohammad-iqram-hossain-8591313b2" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/iqramhstu32" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="cv.html">CV (online + PDF)</a>
+    </div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:12px">Academic references</h3>
+    <ul class="reflist">
+      <li><b>Prof. Dr. Md. Tarikul Islam</b><span>Professor and Chairman, Department of Mathematics, HSTU — research supervisor</span></li>
+      <li><b>Prof. Dr. Md. Mamunur Rashid</b><span>Professor, Department of Mathematics, HSTU</span></li>
+      <li><b>Md. Sagib</b><span>Lecturer, Department of Mathematics, University of Barishal (formerly Asst. Prof., HSTU)</span></li>
+    </ul>
+    <p style="font-size:14px;margin-top:10px">Contact details for references provided on request.</p>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:26px;font-size:14px;color:var(--soft)"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
+  <span>© 2026 Mohammad Iqram Hossain · Department of Mathematics, HSTU, Dinajpur, Bangladesh</span><a href="#top">Back to top ↑</a>
+</div></footer>
+
+<script>
+{
+const pubs=[
+ {st:"Under review",sub:"Elsevier, Nov 2026",t:"Stochastic soliton dynamics in a serum-filled liquid-core photonic crystal fiber for refractometric glucose sensing: bifurcation analysis, exact solutions and numerical design",a:"T. Rahman, S. Ryehan, M. I. Hossain, M. I. Z. Soma, M. T. Islam",v:"Submitted to Physics Open (Elsevier)."},
+ {st:"Oral talk",sub:"10–12 Dec 2026",t:"Soliton solutions, bifurcation analysis and numerical validation of the fractional Schrödinger–Hirota equation in nonlinear optics",a:"M. I. Hossain, G. S. Akash, T. Rahman, M. T. Islam",v:"International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet. Accepted oral presentation; presenting author."},
+ {st:"In preparation",sub:"From MSc thesis",t:"Optical solitons and periodic waves in the conformable time-fractional resonant nonlinear Schrödinger equation",a:"M. I. Hossain, M. T. Islam",v:"Manuscript in preparation."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const me=s=>esc(s).replace("M. I. Hossain","<u>M. I. Hossain</u>");
+document.getElementById("publist").innerHTML=pubs.map(p=>`<article class="pub"><div class="st">${esc(p.st)}<small>${esc(p.sub)}</small></div><div><h3>${esc(p.t)}</h3><p>${me(p.a)}. ${esc(p.v)}</p></div></article>`).join("");
+
+const cp=document.getElementById("cp");
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("iqramhstu32@gmail.com");cp.textContent="Copied"}catch(e){cp.textContent="Select and copy"}setTimeout(()=>cp.textContent="Copy",1800)});
+
+const cv=document.getElementById("sol"),ctx=cv.getContext("2d"),sl=document.getElementById("alpha"),out=document.getElementById("aout");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let alpha=1,t0=performance.now(),W=0,H=0;
+sl.addEventListener("input",()=>{alpha=+sl.value;out.textContent=alpha.toFixed(2);if(still)frame(performance.now())});
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(still)frame(performance.now())};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const sech2=z=>{const c=Math.cosh(z);return 1/(c*c)};
+function frame(now){
+  if(!W){if(!still)requestAnimationFrame(frame);return}
+  const T=8,t=still?3.2:((now-t0)/1000)%T+0.001;
+  const pos=a=>Math.pow(t,a)/a;
+  const x0=-9+pos(alpha)*2.6, xr=-9+pos(1)*2.6;
+  const L=-12,R=12,pad=22,base=H-34,amp=H-80;
+  const X=x=>pad+(x-L)/(R-L)*(W-2*pad);
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle="rgba(255,255,255,.07)";ctx.lineWidth=1;
+  for(let i=0;i<=12;i++){const gx=pad+i*(W-2*pad)/12;ctx.beginPath();ctx.moveTo(gx,18);ctx.lineTo(gx,base);ctx.stroke()}
+  for(let j=0;j<=4;j++){const gy=base-j*amp/4;ctx.beginPath();ctx.moveTo(pad,gy);ctx.lineTo(W-pad,gy);ctx.stroke()}
+  ctx.strokeStyle="rgba(255,255,255,.45)";ctx.beginPath();ctx.moveTo(pad,base);ctx.lineTo(W-pad,base);ctx.stroke();
+  const curve=(c,stroke,fill,w)=>{ctx.beginPath();for(let i=0;i<=W-2*pad;i+=2){const x=L+i/(W-2*pad)*(R-L);const y=base-amp*sech2(1.4*(x-c));i?ctx.lineTo(pad+i,y):ctx.moveTo(pad+i,y)}
+    if(fill){ctx.lineTo(W-pad,base);ctx.lineTo(pad,base);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.beginPath();for(let i=0;i<=W-2*pad;i+=2){const x=L+i/(W-2*pad)*(R-L);const y=base-amp*sech2(1.4*(x-c));i?ctx.lineTo(pad+i,y):ctx.moveTo(pad+i,y)}}
+    ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()};
+  if(Math.abs(alpha-1)>.005){ctx.setLineDash([5,5]);curve(xr,"rgba(185,194,230,.6)",null,1.5);ctx.setLineDash([])}
+  const g=ctx.createLinearGradient(0,base-amp,0,base);g.addColorStop(0,"rgba(255,106,92,.55)");g.addColorStop(1,"rgba(255,106,92,0)");
+  ctx.shadowColor="rgba(255,106,92,.8)";ctx.shadowBlur=18;curve(x0,"#ff6a5c",g,2.5);ctx.shadowBlur=0;
+  ctx.fillStyle="#b9c2e6";ctx.font="13px 'IBM Plex Sans',sans-serif";
+  ctx.fillText("x  →",W-pad-34,H-12);
+  ctx.fillText("t = "+t.toFixed(1),pad,H-12);
+  if(Math.abs(alpha-1)>.005&&W>420){ctx.fillText("dashed: α = 1",pad+70,H-12)}
+  if(!still)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
